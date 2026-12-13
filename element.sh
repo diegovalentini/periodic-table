@@ -2,12 +2,14 @@
 
 PSQL="psql -X --username=freecodecamp --dbname=periodic_table --no-align --tuples-only -c"
 
+# Check if an argument was provided
 if [[ -z $1 ]]
 then
   echo "Please provide an element as an argument."
   exit 0
 fi
 
+# Determine whether the input is an atomic number, symbol or name
 if [[ $1 =~ ^[0-9]+$ ]]
 then
   CONDITION="e.atomic_number = $1"
@@ -16,6 +18,7 @@ else
   CONDITION="e.symbol = '$INPUT' OR e.name = '$INPUT'"
 fi
 
+# Retrieve element information from the database
 ELEMENT=$($PSQL "
   SELECT e.atomic_number,
          e.name,
